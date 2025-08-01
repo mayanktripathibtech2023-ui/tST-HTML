@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Email Validator</title>
+</head>
+<body>
+  <form onsubmit="return validateEmail()">
+    <input type="text" id="email" placeholder="Enter email">
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    function validateEmail() {
+      const email = document.getElementById("email").value;
+      const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (valid) {
+        alert("Valid email: " + email);
+      } else {
+        alert("Invalid email address!");
+      }
+      return false; // Prevent form from submitting
+    }
+  </script>
+</body>
+</html>
